@@ -1,0 +1,123 @@
+/* Design tokens.
+ *
+ * Phase 4 replaces these values. Every app must. Shipping the template's palette
+ * is the clearest tell of an unconsidered app — see
+ * .claude/skills/ship-weekly-app/references/design-direction.md
+ *
+ * Rule: components reference tokens, never raw colour values. */
+
+:root {
+  /* Neutral ramp — hue-shifted, because pure grey reads cheap. */
+  --n-50: #faf9fc;
+  --n-100: #f1f0f6;
+  --n-200: #e5e3ee;
+  --n-300: #cfcce0;
+  --n-400: #a09db8;
+  --n-500: #656380;
+  --n-600: #4f4d68;
+  --n-700: #38364d;
+  --n-800: #25233a;
+  --n-900: #15132a;
+
+  --accent-500: #5a56c4;
+  --accent-600: #4540a8;
+  --accent-contrast: #ffffff;
+
+  --danger: #a4332b;
+  --warn: #8a5a00;
+  --success: #2f6b46;
+
+  /* Semantic layer — this is what components use. */
+  --surface: var(--n-50);
+  --surface-raised: #ffffff;
+  --surface-sunken: var(--n-100);
+  --border: var(--n-200);
+  --border-strong: var(--n-300);
+  --text: var(--n-900);
+  --text-muted: var(--n-600);
+  --text-faint: var(--n-500);
+  --accent: var(--accent-600);
+  --accent-text: var(--accent-contrast);
+  --focus: var(--accent-500);
+
+  /* Space — one scale, no values between its steps. */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+
+  /* Type — a 1.25 scale. Use only its steps. */
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-base: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.5625rem;
+  --t-2xl: 1.953rem;
+  --t-3xl: 2.441rem;
+
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-display: Charter, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --radius: 6px;
+  --radius-lg: 10px;
+
+  /* Shadows are tinted, never pure black. */
+  --shadow-sm: 0 1px 2px rgb(21 19 42 / 0.07);
+  --shadow: 0 2px 8px -2px rgb(21 19 42 / 0.12), 0 1px 3px rgb(21 19 42 / 0.07);
+
+  --dur-state: 120ms;
+  --dur-move: 200ms;
+  --dur-enter: 300ms;
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Dark mode is a designed palette, not an inversion. Surfaces lift off pure
+ * black, the accent desaturates, borders soften.
+ *
+ * Declared twice, without CSS nesting, so it works without a transpile step:
+ * once for the system preference (unless the user chose light), once for an
+ * explicit choice. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --surface: #0c0b17;
+    --surface-raised: #161428;
+    --surface-sunken: #080710;
+    --border: #2a2745;
+    --border-strong: #3b3860;
+    --text: #ebeaf6;
+    --text-muted: #aeabc8;
+    --text-faint: #8d8aa8;
+    --accent: #a5a2f2;
+    --accent-text: #0c0b17;
+    --focus: #a5a2f2;
+    --danger: #f0968c;
+    --warn: #e6b866;
+    --success: #8fd0aa;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow: 0 2px 10px -2px rgb(0 0 0 / 0.5);
+  }
+}
+
+:root[data-theme='dark'] {
+  --surface: #0c0b17;
+  --surface-raised: #161428;
+  --surface-sunken: #080710;
+  --border: #2a2745;
+  --border-strong: #3b3860;
+  --text: #ebeaf6;
+  --text-muted: #aeabc8;
+  --text-faint: #8d8aa8;
+  --accent: #a5a2f2;
+  --accent-text: #0c0b17;
+  --focus: #a5a2f2;
+  --danger: #f0968c;
+  --warn: #e6b866;
+  --success: #8fd0aa;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow: 0 2px 10px -2px rgb(0 0 0 / 0.5);
+}
